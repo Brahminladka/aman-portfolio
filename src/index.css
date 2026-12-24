@@ -168,6 +168,7 @@ footer .actions { margin-block: 28px 48px; }
   .intro { padding-inline: 20px; }
   .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 640px) { .bar nav { gap: 10px; } }
 @media (max-width: 560px) {
   .skills, .jobs li, .shots { grid-template-columns: minmax(0, 1fr); }
   .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -175,7 +176,7 @@ footer .actions { margin-block: 28px 48px; }
   html { scroll-padding-top: 118px; }
   .portrait { width: clamp(100px, 38vw, 180px); }
   .hero-name { font-size: clamp(1.5rem, 7.8vw, 2rem); }
-  .bar nav { width: 100%; order: 3; justify-content: space-between; }
+  .bar nav { width: 100%; order: 3; justify-content: space-between; gap: 7px; font-size: clamp(.7rem, 3.6vw, .95rem); }
   .body { padding: 20px; }
   .visual { padding: 18px 16px; }
   .flow { gap: 14px 16px; } .flow li { font-size: .82rem; }

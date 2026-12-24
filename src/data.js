@@ -27,7 +27,7 @@ export const skills = [
   ["Analytics", "SQL, Power BI, DAX, advanced Excel, exploratory analysis, dashboards"],
   ["Data engineering", "Python, Pandas, NumPy, ETL, data cleaning, SQLAlchemy, Alembic"],
   ["AI and LLMs", "RAG, LangChain, ChromaDB, Groq, Gemini, Claude, OpenAI, NVIDIA NIM, Ollama, scikit-learn"],
-  ["Automation", "Playwright, Selenium, Chrome extensions, Power Automate, Zapier, Make.com"],
+  ["Automation", "Playwright, Selenium, Chrome extensions, Google Apps Script, n8n, Google Sheets, Excel"],
   ["Backend", "FastAPI, Flask, Django, REST APIs, OAuth 2.0"],
   ["Databases and cloud", "PostgreSQL, MySQL, SQLite, MongoDB, AWS and Google Cloud foundations"],
 ];

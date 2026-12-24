@@ -11,7 +11,7 @@ export const Header = ({ home }) => (
     <header className={home ? "bar home" : "bar"}>
       <a className="name" href={base}>Aman Tiwari</a>
       <nav aria-label="Main">
-        <a href={`${base}#work`}>Projects</a><a href={`${base}#experience`}>Experience</a><a href={`${base}#skills`}>Skills</a><a href="#contact">Contact</a>
+        <a href={`${base}#work`}>Projects</a><a href={`${base}#experience`}>Experience</a><a href={`${base}#skills`}>Skills</a><a href={`${base}#certifications`}>Certifications</a><a href="#contact">Contact</a>
       </nav>
       <a className="btn small" href={links.cv} download>CV</a>
     </header>
