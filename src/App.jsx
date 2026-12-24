@@ -1,73 +1,110 @@
 import React from "react";
+import HeroName from "./components/HeroName";
+import HeroArt from "./components/HeroArt";
+import { links, figures, jobs, skills, certs } from "./data";
+import { projects, groups } from "./projects";
+import { base, pageUrl, Out, Header, Footer, Chips, Bars } from "./ui";
+
+const Visual = ({ p }) => (
+  <div className={`visual${p.images ? " photo" : ""}`} aria-hidden="true">
+    {p.images ? <img src={base + p.images[0][0]} alt="" loading="lazy" />
+      : p.bars ? <Bars p={{ ...p, bars: p.bars.slice(0, 4) }} />
+      : <ol className="flow">{p.steps.slice(0, 6).map(([t]) => <li key={t}>{t}</li>)}</ol>}
+  </div>
+);
+
+const Card = ({ p }) => (
+  <article className="card">
+    <Visual p={p} />
+    <div className="body">
+      <h4><a href={pageUrl(p)}>{p.name}</a></h4>
+      <p className="line-text">{p.line}</p>
+      <p className="soft">{p.summary}</p>
+      <p className="fact"><strong>{p.fact[0]}</strong> {p.fact[1]}</p>
+      <Chips items={p.stack.slice(0, 4)} />
+      <div className="actions">
+        <a className="btn small" href={pageUrl(p)} aria-label={`Read the ${p.name} case study`}>Read case study</a>
+        {p.live && <Out className="btn small line" href={p.live} aria-label={`${p.name} live`}>Live</Out>}
+        {p.code && <Out className="btn small line" href={p.code} aria-label={`${p.name} code`}>Code</Out>}
+      </div>
+    </div>
+  </article>
+);
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-black to-gray-900 text-slate-100 antialiased">
-      <header className="max-w-4xl mx-auto p-6">
-        <nav className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">Aman Dinesh Tiwari</h1>
-            <p className="text-sm text-slate-400">Aspiring Data Engineer & AI Enthusiast</p>
+    <>
+      <Header home />
+      <main id="main">
+        <section className="hero">
+          <div className="intro">
+            <div className="who">
+              <img className="portrait" src={`${base}aman-tiwari.webp`} width="128" height="128" alt="Aman Tiwari" />
+              <HeroName />
+            </div>
+            <p className="role">Data Analyst and AI Automation Engineer</p>
+            <p className="headline">I turn messy data into decisions, and manual work into software.</p>
+            <p>I'm based in Mumbai. I build dashboards, data pipelines and AI tools that people without a technical background use every day.</p>
+            <div className="actions">
+              <a className="btn" href="#work">See the case studies</a>
+              <a className="btn line" href={links.cv} download>Download CV</a>
+            </div>
           </div>
-          <div className="flex gap-3 items-center">
-            <a href="https://github.com/Brahminladka" target="_blank" rel="noreferrer" className="btn px-3 py-2 rounded-md text-sm bg-slate-800 hover:bg-slate-700">GitHub</a>
-            <a href="https://linkedin.com/in/aman-tiwari-86b618229" target="_blank" rel="noreferrer" className="btn px-3 py-2 rounded-md text-sm bg-slate-800 hover:bg-slate-700">LinkedIn</a>
-            <a href="mailto:aman12tiwari3@gmail.com" className="btn px-3 py-2 rounded-md text-sm bg-slate-800 hover:bg-slate-700">Email</a>
-            <a href="tel:+919699353591" className="btn px-3 py-2 rounded-md text-sm bg-slate-800 hover:bg-slate-700">Contact</a>
-          </div>
-        </nav>
-      </header>
-
-      <main className="max-w-4xl mx-auto px-6 pb-12">
-        <section className="mt-6 bg-slate-800/40 rounded-2xl p-8 shadow-lg">
-          <h2 className="text-3xl font-semibold">Hi — I’m Aman.</h2>
-          <p className="mt-3 text-slate-300 leading-relaxed">
-            Aspiring Data Engineer and AI Enthusiast with hands-on experience in Machine Learning,
-            Web Scraping, and Data Analytics. Passionate about turning data into actionable insights.
-          </p>
-          <div className="mt-6 flex gap-3">
-            <a href="/Aman_Tiwari_cv.docx" className="inline-block px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-500 text-sm font-medium">Download CV</a>
-            <a href="#projects" className="inline-block px-4 py-2 rounded-md border border-slate-600 text-sm">View Projects</a>
-          </div>
+          <HeroArt />
         </section>
 
-        <section id="projects" className="mt-8">
-          <h3 className="text-xl font-semibold">Selected Projects</h3>
-          <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-
-            <article className="rounded-xl p-4 bg-slate-800/30">
-              <h4 className="font-medium">Document Question Answering (GenAI)</h4>
-              <p className="text-slate-400 text-sm mt-1">AI-powered app for document-based Q&A using Streamlit, LLaMA, and ChromaDB.</p>
-              <div className="mt-3 flex gap-2">
-                <a className="text-sm underline" href="https://document-question-answering-2025.streamlit.app/#get-started" target="_blank" rel="noreferrer">Live</a>
-                <a className="text-sm underline" href="https://github.com/Brahminladka/Document-Question-Answering-GenAI-main.git" target="_blank" rel="noreferrer">GitHub</a>
-              </div>
-            </article>
-
-            <article className="rounded-xl p-4 bg-slate-800/30">
-              <h4 className="font-medium">Company Employee, Task & Attendance Management</h4>
-              <p className="text-slate-400 text-sm mt-1">Django-based company management system with task and attendance tracking.</p>
-              <a className="text-sm underline" href="https://github.com/Brahminladka/Company-employee-Task-Attendance-Management.git" target="_blank" rel="noreferrer">GitHub</a>
-            </article>
-
-            <article className="rounded-xl p-4 bg-slate-800/30">
-              <h4 className="font-medium">Flask To-Do App</h4>
-              <p className="text-slate-400 text-sm mt-1">Simple Flask CRUD application for managing daily tasks.</p>
-              <a className="text-sm underline" href="https://github.com/Brahminladka/To-Do-Task-List.git" target="_blank" rel="noreferrer">GitHub</a>
-            </article>
-
-            <article className="rounded-xl p-4 bg-slate-800/30">
-              <h4 className="font-medium">Web Scraping & Data Structuring</h4>
-              <p className="text-slate-400 text-sm mt-1">Selenium and BeautifulSoup-based data scraping pipelines for structured output.</p>
-              <a className="text-sm underline" href="https://github.com/Brahminladka/web-scraping-data-structuring.git" target="_blank" rel="noreferrer">GitHub</a>
-            </article>
-          </div>
+        <section className="figures" aria-label="Results">
+          {figures.map(([n, t]) => <p key={n}><strong>{n}</strong>{t}</p>)}
         </section>
 
-        <footer className="mt-8 text-center text-slate-500 text-sm">
-          © {new Date().getFullYear()} Aman Dinesh Tiwari — Built with React & Tailwind
-        </footer>
+        <section id="work" className="band">
+          <h2>Projects</h2>
+          <nav className="pills" aria-label="Project types">
+            {groups.map(([id, n]) => <a key={id} href={`#${id}`}>{n} <span>{projects.filter((p) => p.group === id).length}</span></a>)}
+          </nav>
+          {groups.map(([id, n, d]) => (
+            <section key={id} id={id} className="group">
+              <h3>{n}</h3><p className="soft">{d}</p>
+              <div className="cards">{projects.filter((p) => p.group === id).map((p) => <Card key={p.slug} p={p} />)}</div>
+            </section>
+          ))}
+        </section>
+
+        <section id="experience" className="band rule">
+          <h2>Experience</h2>
+          <ol className="jobs">
+            {jobs.map(([d, r, c, t]) => <li key={d}><span>{d}</span><div><h3>{r}</h3><b>{c}</b><p>{t}</p></div></li>)}
+          </ol>
+        </section>
+
+        <section id="skills" className="band rule">
+          <h2>Skills</h2>
+          <dl className="skills">{skills.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        </section>
+
+        <section id="certifications" className="band rule">
+          <h2>Certifications</h2>
+          <div className="trio">
+            {certs.map(([g, list]) => (
+              <div key={g}><h3>{g}</h3>
+                <ul className="certs">{list.map(([n, by, d, u]) => (
+                  <li key={n}><b>{u ? <Out href={u}>{n}</Out> : n}</b><span>{by}{d && `, ${d}`}</span></li>
+                ))}</ul></div>
+            ))}
+          </div>
+          <p className="more"><Out href={links.credly}>See all badges on Credly</Out></p>
+        </section>
+
+        <section className="band rule split">
+          <div><h2>Education</h2>
+            <p><b>B.E. in Data Engineering</b><br />University of Mumbai, 2025</p>
+            <p><b>Diploma in Computer Engineering</b><br />Maharashtra State Board, 2022</p></div>
+          <div><h2>Research</h2>
+            <p><b>StreetX: A Traffic Sign Detection System</b><br />IJRASET, paper IJRASET68043</p>
+            <p>Real-time sign detection in Hindi, English and Marathi using YOLOv5, OpenCV and Arduino.</p></div>
+        </section>
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }
